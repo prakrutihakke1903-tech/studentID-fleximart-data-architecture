@@ -6,7 +6,7 @@ import re
 db = mysql.connector.connect(
     host="localhost",
     user="root",
-    password="$oham778",
+    password="Khushi7991",
     database="fleximart"
 )
 cursor = db.cursor()
@@ -38,7 +38,7 @@ def parse_date(date_val):
 
 # ---------------- CUSTOMERS ----------------
 customers = pd.read_csv(
-    r"C:\Users\soham\OneDrive\Desktop\studentID-fleximart-data-architecture\data\customers_raw.csv"
+    r"C:\Users\khushi\OneDrive\Desktop\studentID-fleximart-data-architecture\data\customers_raw.csv"
 )
 
 initial_customers = len(customers)
@@ -69,7 +69,7 @@ for _, row in customers.iterrows():
 
 # ---------------- PRODUCTS ----------------
 products = pd.read_csv(
-    r"C:\Users\soham\OneDrive\Desktop\studentID-fleximart-data-architecture\data\products_raw.csv"
+    r"C:\Users\khushi\OneDrive\Desktop\studentID-fleximart-data-architecture\data\products_raw.csv"
 )
 
 products.drop_duplicates(subset=["product_id"], inplace=True)
@@ -95,7 +95,7 @@ for _, row in products.iterrows():
 
 # ---------------- SALES ----------------
 sales = pd.read_csv(
-    r"C:\Users\soham\OneDrive\Desktop\studentID-fleximart-data-architecture\data\sales_raw.csv"
+    r"C:\Users\khushi\OneDrive\Desktop\studentID-fleximart-data-architecture\data\sales_raw.csv"
 )
 
 # Remove duplicates and invalid rows
@@ -137,7 +137,8 @@ for _, row in sales.iterrows():
 db.commit()
 
 # ---------------- REPORT ----------------
-with open(r"C:\Users\soham\OneDrive\Desktop\studentID-fleximart-data-architecture\data_quality_report.txt", "w") as f:
+with open(r"C:\Users\khushi\OneDrive\Desktop\studentID-fleximart-data-architecture\data_quality_report.txt", "w") as f:
     f.write("\n".join(report))
 
 print("ETL Completed Successfully")
+
